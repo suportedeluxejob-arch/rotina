@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciador de Rotina | Foco Total</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div>
+                <h1>Bom dia, <span class="highlight">Guerreiro</span></h1>
+                <p class="subtitle" id="current-date">Sexta-feira, 14 de Maio</p>
+            </div>
+            <div class="progress-container">
+                <div class="progress-info">
+                    <span>Progresso Diário</span>
+                    <span id="progress-percentage">0%</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progress-bar-fill"></div>
+                </div>
+            </div>
+        </header>
+
+        <main class="categories-grid">
+            <!-- Leituras / Estudo -->
+            <section class="category-card" data-category="study">
+                <div class="category-header study-theme">
+                    <div class="category-title">
+                        <i class="fa-solid fa-book-open"></i>
+                        <h2>Leituras & Estudo</h2>
+                    </div>
+                    <button class="add-btn" onclick="openModal('study')" aria-label="Adicionar tarefa">+ Nova</button>
+                </div>
+                <ul class="task-list" id="list-study">
+                    <!-- Tasks injected by JS -->
+                </ul>
+            </section>
+
+            <!-- Academia / Treinos -->
+            <section class="category-card" data-category="gym">
+                <div class="category-header gym-theme">
+                    <div class="category-title">
+                        <i class="fa-solid fa-dumbbell"></i>
+                        <h2>Academia & Treinos</h2>
+                    </div>
+                    <button class="add-btn" onclick="openModal('gym')" aria-label="Adicionar tarefa">+ Nova</button>
+                </div>
+                <ul class="task-list" id="list-gym">
+                     <!-- Tasks injected by JS -->
+                </ul>
+            </section>
+
+            <!-- Trabalho -->
+            <section class="category-card" data-category="work">
+                <div class="category-header work-theme">
+                    <div class="category-title">
+                        <i class="fa-solid fa-briefcase"></i>
+                        <h2>Trabalho</h2>
+                    </div>
+                    <button class="add-btn" onclick="openModal('work')" aria-label="Adicionar tarefa">+ Nova</button>
+                </div>
+                <ul class="task-list" id="list-work">
+                     <!-- Tasks injected by JS -->
+                </ul>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for New/Edit Task -->
+    <div class="modal-overlay" id="task-modal">
+        <div class="modal-content">
+            <h3 id="modal-title">Nova Tarefa</h3>
+            <form id="task-form">
+                <input type="hidden" id="task-id">
+                <input type="hidden" id="task-category">
+                <div class="form-group">
+                    <label for="task-text">O que precisa ser feito?</label>
+                    <input type="text" id="task-text" placeholder="Ex: Ler 10 páginas, Treino A..." required autocomplete="off">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="closeModal()">Cancelar</button>
+                    <button type="submit" class="btn-save">Salvar Disciplina</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
